@@ -1,0 +1,8 @@
+# ESP32-S3-WROOM-2-N32R16V (32 MB octal flash) OTA partition table.
+# Two 4 MB app slots for OTA. Everything is kept below the 16 MB boundary;
+# flash above 16 MB is left unused for now.
+# Name,    Type, SubType, Offset,   Size,     Flags
+nvs,       data, nvs,     0x9000,   0x6000,
+otadata,   data, ota,     0xf000,   0x2000,
+ota_0,     app,  ota_0,   0x20000,  0x400000,
+ota_1,     app,  ota_1,   0x420000, 0x400000,

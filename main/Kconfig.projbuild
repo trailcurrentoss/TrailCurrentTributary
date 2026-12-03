@@ -1,0 +1,61 @@
+menu "Tributary RGB strip"
+
+    config TRIBUTARY_RGB_GPIO
+        int "Strip data GPIO"
+        range 0 48
+        default 42
+        help
+            GPIO driving the strip's data input. The default, IO42, is
+            pin 4 of the GPIO_A header (J9). IO41 (pin 5) and IO40 (pin 6)
+            are also on that header.
+
+    config TRIBUTARY_RGB_LED_COUNT
+        int "Number of LEDs on the strip"
+        range 1 1024
+        default 5
+        help
+            Pixels written on every update. Setting this longer than the
+            real strip is harmless; setting it shorter leaves the tail
+            unlit.
+
+    config TRIBUTARY_RGB_MAX_BRIGHTNESS
+        int "Brightness ceiling (percent)"
+        range 1 100
+        default 100
+        help
+            Scales every colour after the CAN Brightness signal is applied.
+            Lower this to cap current draw when the strip is powered from
+            the board's 5 V rail.
+
+    choice TRIBUTARY_RGB_ORDER
+        prompt "Colour order on the wire"
+        default TRIBUTARY_RGB_ORDER_GRB
+
+        config TRIBUTARY_RGB_ORDER_GRB
+            bool "GRB (WS2812B, SK6812 RGB)"
+        config TRIBUTARY_RGB_ORDER_RGB
+            bool "RGB (WS2811 and some clones)"
+    endchoice
+
+endmenu
+
+menu "Tributary LCD"
+
+    config TRIBUTARY_LCD_DC_GPIO
+        int "LCD DC (data/command) GPIO"
+        range 0 48
+        default 40
+        help
+            GPIO wired to the display's DC pin. The default, IO40, is pin 6
+            of the GPIO_A header (J9). SCK, MOSI and CS come from the SPI
+            header (J8) and are fixed.
+
+    config TRIBUTARY_LCD_RST_GPIO
+        int "LCD reset GPIO"
+        range 0 48
+        default 41
+        help
+            GPIO wired to the display's RST pin. The default, IO41, is pin 5
+            of the GPIO_A header (J9).
+
+endmenu

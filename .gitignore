@@ -1,0 +1,75 @@
+# KiCAD backup files
+*.bak
+*.backup
+*~
+*.kicad_pcb-bak
+*.sch-bak
+*.kicad_sch-bak
+*-backups/
+*.lck
+\#auto_saved_files#
+_autosave-*
+
+# KiCAD cache and per-user project state
+fp-info-cache
+*.kicad_prl
+
+# ESP-IDF
+build/
+sdkconfig
+sdkconfig.old
+managed_components/
+dependencies.lock
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# AI agent configuration (local only — never commit)
+.claude
+.claude/
+.claude.md
+CLAUDE.md
+CLAUDE.MD
+.cursorrules
+.cursor/
+.github/copilot*
+.aider*
+.continue/
+.codeium/
+.tabnine*
+.sourcery.yaml
+
+# EEZ Studio: per-user editor state, and .eez-project backups left by edit scripts
+*.eez-project-ui-state
+GUI/*.eez-project.bak*
+
+# Local working state: generators, edit scripts, verifiers
+tmp/
+GUI/tmp/
+**/tmp/
+
+# Secrets
+secrets.h
+*.secrets
+*.zip
+
+# Temporary/backup files
+*.orig
+*.tmp
+
+# FreeCAD temporary and backup files
+.xdp-*
+*.FCBak*
+*.FCStd1
+*.FCStd2
+
+# Fabrication outputs and NextPCB plugin data (regenerate from the board)
+EDA/nextpcb/
+EDA/database/
