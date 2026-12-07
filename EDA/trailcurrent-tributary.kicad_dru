@@ -2,7 +2,7 @@
 
 # >>> TrailCurrent fab profile: nextpcb-standard (NextPCB standard PCB, 1 oz (conservative standard values))
 # Values from the manufacturer's published capabilities, accessed 2026-11-09.
-# Sources: https://www.nextpcb.com/pcb-capabilities, https://github.com/Huaqiu-Electronics/NextPCB-Manufacturing-Rules
+# Sources: https://www.nextpcb.com/pcb-capabilities?code=trailcurrentopensource, https://github.com/Huaqiu-Electronics/NextPCB-Manufacturing-Rules
 # This block is rewritten when a fab profile is applied; put your own rules outside it.
 (rule "PTH annular ring"
 	(constraint annular_width (min 0.09mm))
